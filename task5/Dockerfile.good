@@ -1,0 +1,9 @@
+# syntax=docker/dockerfile:1
+FROM python:3.11-slim
+RUN --mount=type=secret,id=api_token \
+TOKEN=$(cat /run/secrets/api_token) && \
+MASKED=$(printf "%s" "$TOKEN" | cut -c1-4) && \
+echo "Installing packages using token ${MASKED}..."
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]

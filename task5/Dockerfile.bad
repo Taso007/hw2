@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+ARG API_TOKEN
+RUN echo "Installing packages using token ${API_TOKEN}..."
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
